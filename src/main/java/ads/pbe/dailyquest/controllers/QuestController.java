@@ -2,22 +2,25 @@ package ads.pbe.dailyquest.controllers;
 
 import ads.pbe.dailyquest.dtos.QuestInput;
 import ads.pbe.dailyquest.entity.DailyQuest;
+import ads.pbe.dailyquest.services.QuestService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("quest")
 public class QuestController {
 
+    @Autowired
+    private QuestService questService;
+
     @PostMapping("criar-quest")
-    public String criarQuest(@RequestBody QuestInput input){
-        //TODO: metodos que criam a quest real e mandam pro banco de dados (será um método do service que dentro faz a mão do repo)
-        return "Quest criada com sucesso:";
-    }
-    @GetMapping("{username}/get-daily-quest")
-    public DailyQuest getDailyQuest(@PathVariable String username){
-//        User user = userRepository.findByUsername(username);
-//        return questService.getQuestsByLevel(user.getLevel());
-        return new DailyQuest();
+    public String criarQuest(@RequestBody QuestInput input) {
+        questService.criarQuest(input);
+        return "Quest criada com sucesso";
     }
 
+    @GetMapping("{username}/get-daily-quest/{contextoNome}")
+    public DailyQuest getDailyQuest(@PathVariable String username, @PathVariable String contextoNome) {
+        return questService.getDailyQuest(username, contextoNome);
+    }
 }
