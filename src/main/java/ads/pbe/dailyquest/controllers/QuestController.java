@@ -1,5 +1,6 @@
 package ads.pbe.dailyquest.controllers;
 
+import ads.pbe.dailyquest.dtos.EntregaInput;
 import ads.pbe.dailyquest.dtos.QuestInput;
 import ads.pbe.dailyquest.entity.DailyQuest;
 import ads.pbe.dailyquest.services.QuestService;
@@ -22,5 +23,11 @@ public class QuestController {
     @GetMapping("{username}/get-daily-quest/{contextoNome}")
     public DailyQuest getDailyQuest(@PathVariable String username, @PathVariable String contextoNome) {
         return questService.getDailyQuest(username, contextoNome);
+    }
+
+    @PatchMapping("entregar-quest")
+    public String entregarQuest(@RequestBody EntregaInput input) {
+        questService.entregarQuest(input);
+        return "Quest entregue com sucesso";
     }
 }
