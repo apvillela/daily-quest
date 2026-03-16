@@ -9,5 +9,5 @@ import java.util.Optional;
 
 public interface QuestAtribuidaRepository extends JpaRepository<QuestAtribuida, Long> {
     boolean existsByQuestAndCompletadaTrue(DailyQuest quest);
-    Optional<QuestAtribuida> findByUserAndQuest(User user, DailyQuest quest);
+    Optional<QuestAtribuida> findFirstByUserAndQuestAndCompletadaIsNull(User user, DailyQuest quest);
 }

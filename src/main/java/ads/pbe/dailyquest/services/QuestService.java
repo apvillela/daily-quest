@@ -64,7 +64,7 @@ public class QuestService {
         DailyQuest quest = questRepository.findById(input.questId())
                 .orElseThrow(() -> new RuntimeException("Quest não encontrada"));
 
-        QuestAtribuida atribuicao = questAtribuidaRepository.findByUserAndQuest(user, quest)
+        QuestAtribuida atribuicao = questAtribuidaRepository.findFirstByUserAndQuestAndCompletadaIsNull(user, quest)
                 .orElseThrow(() -> new RuntimeException("Quest não foi atribuída a este usuário"));
 
         if (atribuicao.getCompletada() != null) {
