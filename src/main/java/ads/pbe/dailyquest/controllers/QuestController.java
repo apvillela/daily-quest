@@ -6,6 +6,7 @@ import ads.pbe.dailyquest.entity.DailyQuest;
 import ads.pbe.dailyquest.repositories.QuestRepository;
 import ads.pbe.dailyquest.services.QuestService;
 import org.springframework.beans.factory.annotation.Autowired;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,7 +22,7 @@ public class QuestController {
     private QuestRepository questRepository;
 
     @PostMapping("criar-quest")
-    public String criarQuest(@RequestBody QuestInput input) {
+    public String criarQuest(@Valid @RequestBody QuestInput input) {
         questService.criarQuest(input);
         return "Quest criada com sucesso";
     }
@@ -37,7 +38,7 @@ public class QuestController {
     }
 
     @PatchMapping("entregar-quest")
-    public String entregarQuest(@RequestBody EntregaInput input) {
+    public String entregarQuest(@Valid @RequestBody EntregaInput input) {
         questService.entregarQuest(input);
         return "Quest entregue com sucesso";
     }

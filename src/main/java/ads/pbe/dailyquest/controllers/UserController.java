@@ -3,6 +3,7 @@ package ads.pbe.dailyquest.controllers;
 import ads.pbe.dailyquest.dtos.UserInput;
 import ads.pbe.dailyquest.entity.PontuacaoContexto;
 import ads.pbe.dailyquest.services.UserService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,7 +17,7 @@ public class UserController {
     private UserService userService;
 
     @PostMapping("criar-usuario")
-    public String criarUser(@RequestBody UserInput input) {
+    public String criarUser(@Valid @RequestBody UserInput input) {
         userService.createUser(input);
         return "Usuário criado com sucesso";
     }
