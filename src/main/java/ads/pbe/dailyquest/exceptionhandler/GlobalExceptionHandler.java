@@ -73,7 +73,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         } else if (message != null && (message.contains("já existe") || message.contains("já foi"))) {
             status = HttpStatus.CONFLICT;
         } else {
-            status = HttpStatus.UNPROCESSABLE_ENTITY;
+            status = HttpStatus.UNPROCESSABLE_CONTENT;
         }
 
         ApiError apiError = new ApiError(message != null ? message : "Erro inesperado");
