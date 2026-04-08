@@ -72,6 +72,7 @@ public class QuestService {
         }
 
         atribuicao.setCompletada(input.completada());
+        atribuicao.setAvaliacao(input.avaliacao());
         questAtribuidaRepository.save(atribuicao);
 
         if (input.completada()) {

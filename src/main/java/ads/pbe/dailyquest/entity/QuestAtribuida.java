@@ -1,5 +1,6 @@
 package ads.pbe.dailyquest.entity;
 
+import ads.pbe.dailyquest.enums.Avaliacao;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -25,4 +26,8 @@ public class QuestAtribuida {
     private DailyQuest quest;
 
     private Boolean completada;
+
+    @Enumerated(EnumType.ORDINAL)
+    @Column
+    private Avaliacao avaliacao;
 }
