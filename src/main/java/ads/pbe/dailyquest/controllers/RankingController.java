@@ -21,7 +21,7 @@ public class RankingController {
     }
 
     @GetMapping("/melhores-avaliadas/{n}")
-    public List<QuestAvaliadaOutput> obterMelhoresAvaliadas(@PathVariable int numeroDeQuests) {
+    public List<QuestAvaliadaOutput> obterMelhoresAvaliadas(@PathVariable("n") int numeroDeQuests) {
         return rankingService.obterMelhoresAvaliadas(numeroDeQuests);
     }
 }

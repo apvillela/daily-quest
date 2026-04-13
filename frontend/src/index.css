@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --font-medieval: "MedievalSharp", cursive;
+  --font-serif: "Crimson Text", serif;
+  --font-manuscript: "IM Fell English", serif;
+
+  --color-parchment: #f4e4c1;
+  --color-parchment-dark: #d4c4a1;
+  --color-parchment-light: #faf3e0;
+  --color-ink: #2c1810;
+  --color-ink-light: #5c3a28;
+  --color-gold: #c9a84c;
+  --color-gold-bright: #e8c84c;
+  --color-blood: #8b1a1a;
+  --color-emerald: #2d5a27;
+  --color-royal: #1a3a6b;
+  --color-wood-dark: #3a2218;
+  --color-wood: #5a3a28;
+}
+
+body {
+  margin: 0;
+  font-family: "Crimson Text", serif;
+  color: #2c1810;
+  min-height: 100vh;
+  background-color: #f4e4c1;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 50px,
+      rgba(139, 119, 86, 0.03) 50px,
+      rgba(139, 119, 86, 0.03) 51px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 50px,
+      rgba(139, 119, 86, 0.02) 50px,
+      rgba(139, 119, 86, 0.02) 51px
+    ),
+    radial-gradient(ellipse at 20% 50%, rgba(160, 120, 60, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(120, 90, 40, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(140, 110, 50, 0.1) 0%, transparent 50%),
+    linear-gradient(180deg, #f4e4c1 0%, #e8d5a8 30%, #f0ddb5 60%, #e5d0a0 100%);
+}
+
+.scroll-card {
+  background: linear-gradient(135deg, #ede0c8 0%, #e8d5a8 50%, #ede0c8 100%);
+  border: 2px solid #c9a84c;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 30px rgba(139, 119, 86, 0.15),
+    0 4px 12px rgba(44, 24, 16, 0.2);
+  position: relative;
+}
+
+.scroll-card::before,
+.scroll-card::after {
+  content: "";
+  display: block;
+  height: 8px;
+  background: linear-gradient(90deg, #c9a84c 0%, #e8c84c 50%, #c9a84c 100%);
+  border-radius: 4px;
+}
+
+.scroll-card::before {
+  border-radius: 4px 4px 0 0;
+}
+
+.scroll-card::after {
+  border-radius: 0 0 4px 4px;
+}
+
+.wooden-bar {
+  background: linear-gradient(180deg, #5a3a28 0%, #3a2218 40%, #2c1810 100%);
+  border-bottom: 3px solid #c9a84c;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.btn-wood {
+  background: linear-gradient(180deg, #6b4a32 0%, #4a2e1a 100%);
+  color: #f4e4c1;
+  border: 2px solid #c9a84c;
+  padding: 10px 24px;
+  font-family: "MedievalSharp", cursive;
+  font-size: 1rem;
+  cursor: pointer;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  transition: all 0.2s;
+  border-radius: 4px;
+}
+
+.btn-wood:hover {
+  background: linear-gradient(180deg, #7d5a3e 0%, #5a3a28 100%);
+  border-color: #e8c84c;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.btn-wood:active {
+  transform: translateY(0);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.btn-wood:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.input-parchment {
+  background: #faf3e0;
+  border: 2px solid #c9a84c;
+  padding: 10px 14px;
+  font-family: "Crimson Text", serif;
+  font-size: 1.05rem;
+  color: #2c1810;
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input-parchment:focus {
+  border-color: #e8c84c;
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.2);
+}
+
+.input-parchment::placeholder {
+  color: #a08060;
+  font-style: italic;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
